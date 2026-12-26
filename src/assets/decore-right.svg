@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600">
+  <g fill="none" stroke="#14568c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- open book -->
+    <g transform="translate(70 30) scale(0.95)">
+      <path d="M100 24C70 0 30 0 0 12V118C30 106 70 108 100 130C130 108 170 106 200 118V12C170 0 130 0 100 24ZM100 24V130"/>
+      <path d="M18 32q34-8 66 8M116 40q32-16 66-8M18 51q34-8 66 8M116 59q32-16 66-8M18 70q34-8 66 8M116 78q32-16 66-8M18 89q34-8 66 8M116 97q32-16 66-8"/>
+    </g>
+    <!-- quill -->
+    <g transform="translate(190 190) rotate(32) scale(0.7)" stroke-width="2">
+      <path d="M0 0C70 70 72 210 0 300C-72 210-70 70 0 0ZM0 10V370"/>
+      <path d="M0 52Q-10 38-16 16M0 52Q10 38 16 16M0 68Q-15 54-25 32M0 68Q15 54 25 32M0 85Q-20 71-33 49M0 85Q20 71 33 49M0 101Q-24 87-40 65M0 101Q24 87 40 65M0 118Q-27 104-46 82M0 118Q27 104 46 82M0 134Q-30 120-50 98M0 134Q30 120 50 98M0 151Q-31 137-52 115M0 151Q31 137 52 115M0 167Q-31 153-52 131M0 167Q31 153 52 131M0 183Q-30 169-50 147M0 183Q30 169 50 147M0 200Q-28 186-47 164M0 200Q28 186 47 164M0 216Q-25 202-41 180M0 216Q25 202 41 180M0 233Q-21 219-35 197M0 233Q21 219 35 197M0 249Q-16 235-27 213M0 249Q16 235 27 213M0 266Q-11 252-18 230M0 266Q11 252 18 230"/>
+    </g>
+    <!-- ink pot -->
+    <g transform="translate(175 325) scale(0.9)">
+      <rect x="26" y="0" width="48" height="14" rx="4"/>
+      <rect x="28" y="76" width="44" height="18" rx="3"/>
+      <path d="M32 14v16M68 14v16M32 30C6 40 0 58 2 80C4 100 14 108 30 108H70C86 108 96 100 98 80C100 58 94 40 68 30ZM8 66q21-10 42 0t42 0"/>
+    </g>
+    <!-- book stack -->
+    <g transform="translate(65 440)">
+      <rect x="4" y="0" width="132" height="34" rx="4"/>
+      <rect x="14" y="36" width="148" height="34" rx="4"/>
+      <rect x="0" y="72" width="170" height="34" rx="4"/>
+      <path d="M22 0v34M32 0v34M114 0v34M32 36v34M42 36v34M140 36v34M18 72v34M28 72v34M148 72v34"/>
+    </g>
+  </g>
+  <g fill="#14568c">
+    <circle cx="55" cy="345" r="9"/><circle cx="37" cy="350" r="3"/><circle cx="58" cy="332" r="2"/><circle cx="79" cy="351" r="3"/><circle cx="62" cy="362" r="2"/>
+    <circle cx="45" cy="190" r="8"/><circle cx="42" cy="179" r="2"/><circle cx="58" cy="190" r="2"/><circle cx="30" cy="194" r="2"/><circle cx="48" cy="212" r="2"/>
+  </g>
+</svg>
