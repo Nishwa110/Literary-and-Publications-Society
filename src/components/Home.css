@@ -1,0 +1,42 @@
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+  overflow: hidden; /* no sideways scrollbar while the halves fly in */
+}
+
+.split-logo {
+  position: relative;
+  width: min(420px, 100%);
+}
+
+.half {
+  display: block;
+  width: 100%;
+}
+
+/* the two halves are separate images, stacked on top of each other */
+.left-half {
+  animation: from-left 2.5s ease-out both;
+}
+
+.right-half {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: from-right 2.5s ease-out both;
+}
+
+@keyframes from-left {
+  from {
+    transform: translateX(-60vw);
+    opacity: 0;
+  }
+}
+
+@keyframes from-right {
+  from {
+    transform: translateX(60vw);
+    opacity: 0;
+  }
+}
