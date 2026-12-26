@@ -23,6 +23,7 @@ function StoryImage() {
   return (
     <div ref={ref} className="story-picture">
       <img src={picture} alt="Books, a quill and an ink pot" className={visible ? 'show' : ''} />
+      <p className="caption">Areeb Khan, founder of LPS</p>
     </div>
   )
 }
