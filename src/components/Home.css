@@ -154,3 +154,160 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+  overflow: hidden; /* no sideways scrollbar while the halves fly in */
+}
+
+.split-logo {
+  position: relative;
+  width: min(420px, 100%);
+}
+
+.half {
+  display: block;
+  width: 100%;
+}
+
+/* the two halves are separate images, stacked on top of each other */
+.left-half {
+  animation: from-left 2.5s ease-out both;
+}
+
+.right-half {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: from-right 2.5s ease-out both;
+}
+
+@keyframes from-left {
+  from {
+    transform: translateX(-60vw);
+    opacity: 0;
+  }
+}
+
+@keyframes from-right {
+  from {
+    transform: translateX(60vw);
+    opacity: 0;
+  }
+}
+
+.about {
+  max-width: 480px;
+  margin: 0;
+  padding: 16px 24px 48px;
+}
+
+.about h2 {
+  margin: 0 0 12px;
+  color: var(--blue);
+  font-size: 28px;
+}
+
+.about p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.story-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.story-row .about,
+.story-picture {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.story-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px 48px;
+}
+
+.story-picture img,
+.caption {
+  opacity: 0;
+  transform: translateY(150px);
+  transition: transform 1.8s ease-out, opacity 1.8s ease-out;
+}
+
+.story-picture img {
+  width: min(460px, 100%);
+}
+
+.caption {
+  margin: 14px 0 0;
+  color: var(--blue);
+  font-weight: 700;
+  text-align: center;
+}
+
+.story-picture img.show,
+.story-picture img.show + .caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* books, quills and ink pots beside the logo */
+.decor {
+  position: absolute;
+  top: 16px;
+  height: calc(100% - 32px);
+  width: min(300px, calc(50% - 240px)); /* stays clear of the logo */
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.decor-left {
+  left: 2%;
+}
+
+.decor-right {
+  right: 2%;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 32px 0;
+  }
+
+  .split-logo {
+    width: 60%;
+  }
+
+  .decor {
+    top: 0;
+    width: 19%;
+    height: 100%;
+    opacity: 0.6;
+  }
+
+  .decor-left {
+    left: 1%;
+  }
+
+  .decor-right {
+    right: 1%;
+  }
+
+  .story-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .story-row .about,
+  .story-picture {
+    flex: none;
+  }
+}
