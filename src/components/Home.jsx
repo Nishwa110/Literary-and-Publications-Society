@@ -2,6 +2,7 @@ import leftHalf from '../assets/logo-left.png?inline'
 import rightHalf from '../assets/logo-right.png?inline'
 import decorLeft from '../assets/decor-left.svg?inline'
 import decorRight from '../assets/decor-right.svg?inline'
+import StoryImage from './StoryImage.jsx'
 import './Home.css'
 
 function Home() {
