@@ -40,3 +40,30 @@
     opacity: 0;
   }
 }
+
+.hero {
+  position: relative;
+}
+
+.decor {
+  position: absolute;
+  top: 16px;
+  height: calc(100% - 32px); /* keeps the drawings from being cut off */
+  width: min(300px, calc(50% - 240px)); /* stays clear of the logo */
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.decor-left {
+  left: 2%;
+}
+
+.decor-right {
+  right: 2%;
+}
+
+@media (max-width: 600px) {
+  .decor {
+    display: none;
+  }
+}
