@@ -1,6 +1,7 @@
 import { Facebook, Instagram, Linkedin, Mail, type LucideIcon } from "lucide-react";
 
-import seal from "@/assets/wax-seal.webp.asset.json";
+import sealUrl from "@/assets/wax-seal.webp";
+const seal = { url: sealUrl };
 import type { socialLinks, SocialKey } from "@/content/site";
 
 const socialIcons: Record<SocialKey, LucideIcon> = {
