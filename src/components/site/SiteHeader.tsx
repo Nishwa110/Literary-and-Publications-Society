@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 
-import logo from "@/assets/lps-logo.webp.asset.json";
+import logoUrl from "@/assets/lps-logo.webp";
+const logo = { url: logoUrl };
 import { GiltTrim } from "@/components/site/GiltTrim";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { navItems, society } from "@/content/site";
