@@ -1,0 +1,199 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-midnight: var(--midnight);
+  --color-royal: var(--royal);
+  --color-cream: var(--cream);
+  --color-maroon: var(--maroon);
+  --color-gold: var(--gold);
+  --color-gilt: var(--gilt);
+  --color-ink: var(--ink);
+  --color-parchment: var(--parchment);
+  --font-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-caption: "Special Elite", "Courier New", monospace;
+  --shadow-cabinet: var(--shadow-cabinet);
+  --shadow-paper: var(--shadow-paper);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* LPS palette */
+  --midnight: oklch(0.257 0.088 265.3);
+  --royal: oklch(0.387 0.133 261.5);
+  --cream: oklch(0.927 0.036 87.8);
+  --maroon: oklch(0.361 0.106 14.9);
+  --gold: oklch(0.656 0.094 79);
+  --gilt: oklch(0.8 0.1 85);
+  --ink: oklch(0.205 0.011 60.8);
+  --parchment: oklch(0.885 0.045 86);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: oklch(0.945 0.03 88);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--midnight);
+  --primary-foreground: var(--cream);
+  --secondary: var(--royal);
+  --secondary-foreground: var(--cream);
+  --muted: var(--parchment);
+  --muted-foreground: oklch(0.38 0.03 60);
+  --accent: var(--parchment);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.45 0.17 25);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.656 0.094 79 / 45%);
+  --input: oklch(0.656 0.094 79 / 60%);
+  --ring: var(--gold);
+  --chart-1: var(--midnight);
+  --chart-2: var(--maroon);
+  --chart-3: var(--gold);
+  --chart-4: var(--royal);
+  --chart-5: var(--ink);
+  --sidebar: var(--midnight);
+  --sidebar-foreground: var(--cream);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--royal);
+  --sidebar-accent-foreground: var(--cream);
+  --sidebar-border: oklch(0.656 0.094 79 / 35%);
+  --sidebar-ring: var(--gold);
+
+  --shadow-cabinet: 0 40px 70px -30px oklch(0.205 0.011 60.8 / 70%), 0 8px 18px -8px oklch(0.205 0.011 60.8 / 55%);
+  --shadow-paper: 0 14px 28px -16px oklch(0.205 0.011 60.8 / 60%), 0 2px 4px oklch(0.205 0.011 60.8 / 20%);
+  --lamp-light: radial-gradient(ellipse 70% 55% at 50% 0%, oklch(0.8 0.1 85 / 30%), transparent 70%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Gilt lettering stamped into leather or wood. */
+@utility text-gilt {
+  color: var(--gilt);
+  text-shadow:
+    0 1px 0 oklch(0.205 0.011 60.8 / 80%),
+    0 0 6px oklch(0.205 0.011 60.8 / 45%);
+}
+
+/* Cream lettering cut into blue wood. */
+@utility engraved {
+  text-shadow:
+    0 -1px 0 oklch(0.205 0.011 60.8 / 75%),
+    0 1px 0 oklch(0.927 0.036 87.8 / 18%);
+}
+
+/* Soft lamp light falling from above. */
+@utility lamp-light {
+  background-image: var(--lamp-light);
+  pointer-events: none;
+}
+
+/* Light film grain laid over a surface. */
+@utility film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Set in <head> before paint for visitors who already saw the intro this visit. */
+[data-intro-seen] .intro-curtain {
+  display: none;
+}
