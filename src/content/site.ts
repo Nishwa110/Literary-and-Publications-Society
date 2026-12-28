@@ -48,15 +48,7 @@ export const home = {
     open: "Open to see what our alumni say about us",
     close: "Close the cabinet",
   },
-  storyIntro: {
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Nam nec ante, etiam vel augue.",
-    placeholder: true,
-  },
-  story: [
-    { when: "Year", text: "A milestone from the society's history." },
-    { when: "Year", text: "A milestone from the society's history." },
-    { when: "Year", text: "A milestone from the society's history." },
-  ],
+  storyIntro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero. Sed cursus ante dapibus diam, sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero sed dignissim lacinia nunc, vitae faucibus.",
   letters: [
     { text: "A testimonial in the writer's own words.", from: "Name, role" },
     { text: "A testimonial in the writer's own words.", from: "Name, role" },
