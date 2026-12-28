@@ -11,7 +11,8 @@ import {
 import { MotionConfig } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 
-import paper from "../assets/paper-texture.webp.asset.json";
+import paperUrl from "../assets/paper-texture.webp";
+const paper = { url: paperUrl };
 import { IntroCurtain, introSeenScript } from "../components/site/IntroCurtain";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
