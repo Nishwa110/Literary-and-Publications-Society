@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import wood from "@/assets/cabinet-wood-panel.webp.asset.json";
+import wood from "@/assets/footer-wood-blue.webp";
 import { GiltTrim } from "@/components/site/GiltTrim";
 import { WaxSeal } from "@/components/site/WaxSeal";
 import { navItems, socialLinks, society } from "@/content/site";
@@ -9,12 +9,12 @@ export function SiteFooter() {
   return (
     <footer className="relative isolate mt-24 overflow-hidden bg-midnight text-cream">
       <img
-        src={wood.url}
+        src={wood}
         alt=""
         loading="lazy"
         width={1536}
         height={1024}
-        className="absolute inset-0 -z-10 size-full object-cover opacity-70"
+        className="absolute inset-0 -z-10 size-full object-cover"
       />
       <GiltTrim />
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-12 text-center sm:px-6">
