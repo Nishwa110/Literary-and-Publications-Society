@@ -1,6 +1,11 @@
 # LPS Website
 
-Website for the Literary and Publications Society (LPS), built with React and Vite.
+Website for the Literary and Publications Society (LPS), Built with
+
+- TanStack Start
+- TypeScript
+- React
+- Tailwind CSS
 
 ## Run locally
 
