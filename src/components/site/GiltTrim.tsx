@@ -1,4 +1,5 @@
-import trim from "@/assets/gilt-trim.webp.asset.json";
+import trimUrl from "@/assets/gilt-trim.webp";
+const trim = { url: trimUrl };
 import { cn } from "@/lib/utils";
 
 // A strip of worn gilded moulding, repeated across its width.
