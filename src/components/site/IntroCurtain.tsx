@@ -1,14 +1,17 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import logoLeft from "@/assets/logo-left.png";
 import logoRight from "@/assets/logo-right.png";
 import paperUrl from "@/assets/paper-texture.webp";
 const paper = { url: paperUrl };
 import { society } from "@/content/site";
+import { preloadPictures } from "@/lib/preload";
 
 const SEEN_KEY = "lps-intro-seen";
-const TOTAL_MS = 5200; // 2.6s merge, 2s hold, 0.6s fade
+const MIN_MS = 4600; // 2.6s merge, 2s hold
+const FADE_MS = 600;
+const MAX_WAIT_MS = 12000; // never trap a visitor on a very poor connection
 
 // Tells the stage when the intro has left the screen.
 export const INTRO_DONE_EVENT = "lps-intro-done";
@@ -29,37 +32,45 @@ export function skipIntro() {
 }
 
 // Opening curtain: the two halves of the logo slide in from left and right,
-// meet, stay for two seconds, and the curtain lifts. Click or Esc skips it.
+// meet, and stay until the site's pictures have arrived (at least two seconds).
+// It cannot be skipped.
 export function IntroCurtain() {
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(true);
 
-  const close = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      // Storage can be blocked; the intro then simply plays again next load.
-    }
-    setOpen(false);
-    introDone = true;
-    window.dispatchEvent(new Event(INTRO_DONE_EVENT));
-  }, []);
+  const [played, setPlayed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const leaving = played && loaded;
 
   useEffect(() => {
+    const pictures = preloadPictures();
     if (skipIntro()) {
       setOpen(false);
       return;
     }
-    const timer = window.setTimeout(close, TOTAL_MS);
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-    };
-    window.addEventListener("keydown", onKey);
+    const minimum = window.setTimeout(() => setPlayed(true), MIN_MS);
+    const maximum = window.setTimeout(() => setLoaded(true), MAX_WAIT_MS);
+    void pictures.then(() => setLoaded(true));
     return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("keydown", onKey);
+      window.clearTimeout(minimum);
+      window.clearTimeout(maximum);
     };
-  }, [close]);
+  }, []);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = window.setTimeout(() => {
+      try {
+        window.sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {
+        // Storage can be blocked; the intro then simply plays again next load.
+      }
+      setOpen(false);
+      introDone = true;
+      window.dispatchEvent(new Event(INTRO_DONE_EVENT));
+    }, FADE_MS);
+    return () => window.clearTimeout(timer);
+  }, [leaving]);
 
   if (!open) return null;
 
@@ -83,11 +94,10 @@ export function IntroCurtain() {
 
   return (
     <motion.div
-      className="intro-curtain fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center gap-8 overflow-hidden bg-cream"
+      className="intro-curtain fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 overflow-hidden bg-cream"
       style={{ backgroundImage: `url(${paper.url})`, backgroundSize: "512px 512px" }}
-      onClick={close}
-      animate={{ opacity: [1, 1, 0] }}
-      transition={{ duration: TOTAL_MS / 1000, times: [0, 4600 / TOTAL_MS, 1] }}
+      animate={{ opacity: leaving ? 0 : 1 }}
+      transition={{ duration: FADE_MS / 1000 }}
     >
       <div
         className="relative aspect-[480/483] w-[min(65vw,19rem)]"
