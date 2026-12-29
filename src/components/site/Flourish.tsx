@@ -8,7 +8,6 @@ export function Flourish() {
     <img
       src={flourish.url}
       alt=""
-      loading="lazy"
       width={1200}
       height={200}
       className="mx-auto block h-auto w-[min(88%,34rem)]"
