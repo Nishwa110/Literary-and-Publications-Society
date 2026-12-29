@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 
-import spineBrown from "@/assets/spine-brown.webp.asset.json";
-import spineGreen from "@/assets/spine-green.webp.asset.json";
-import spineOxblood from "@/assets/spine-oxblood.webp.asset.json";
+import spineBrownUrl from "@/assets/spine-brown.webp";
+const spineBrown = { url: spineBrownUrl };
+import spineGreenUrl from "@/assets/spine-green.webp";
+const spineGreen = { url: spineGreenUrl };
+import spineOxbloodUrl from "@/assets/spine-oxblood.webp";
+const spineOxblood = { url: spineOxbloodUrl };
 import type { navItems } from "@/content/site";
 
 type NavItem = (typeof navItems)[number];
