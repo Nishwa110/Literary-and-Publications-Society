@@ -11,7 +11,6 @@ export function SiteFooter() {
       <img
         src={wood}
         alt=""
-        loading="lazy"
         width={1536}
         height={1024}
         className="absolute inset-0 -z-10 size-full object-cover"
