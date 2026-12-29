@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
-import wood from "@/assets/cabinet-wood-panel.webp.asset.json";
+import woodUrl from "@/assets/spine-brown.webp";
+const wood = { url: woodUrl };
 import { BookSpine, SpineLeather, type SpineColour } from "@/components/home/BookSpine";
 import { GiltTrim } from "@/components/site/GiltTrim";
 import { navItems } from "@/content/site";
@@ -60,7 +61,6 @@ export function Shelf() {
         <img
           src={wood.url}
           alt=""
-          loading="lazy"
           width={1536}
           height={1024}
           className="absolute inset-0 -z-10 size-full object-cover brightness-[0.6]"
