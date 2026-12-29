@@ -17,6 +17,8 @@ import { IntroCurtain, introSeenScript } from "../components/site/IntroCurtain";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
 
+import logoLeft from "../assets/logo-left.png";
+import logoRight from "../assets/logo-right.png";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -88,14 +90,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "LPS — Literary and Publication Society, NED University" },
-      { name: "description", content: "LPS is the Literary and Publication Society of NED University, Karachi." },
+      {
+        name: "description",
+        content: "LPS is the Literary and Publication Society of NED University, Karachi.",
+      },
       { name: "author", content: "LPS" },
       { property: "og:title", content: "LPS — Literary and Publication Society, NED University" },
-      { property: "og:description", content: "LPS is the Literary and Publication Society of NED University, Karachi." },
+      {
+        property: "og:description",
+        content: "LPS is the Literary and Publication Society of NED University, Karachi.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "preload", as: "image", href: logoLeft },
+      { rel: "preload", as: "image", href: logoRight },
       {
         rel: "stylesheet",
         href: appCss,
