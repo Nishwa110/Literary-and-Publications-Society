@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
-import wood from "@/assets/cabinet-wood-panel.webp.asset.json";
-import letter from "@/assets/letter-paper.webp.asset.json";
+import wood from "@/assets/recruitment-wood-blue.webp";
+import letterUrl from "@/assets/letter-paper.webp";
+const letter = { url: letterUrl };
 import { Reveal } from "@/components/home/Reveal";
 import { GiltTrim } from "@/components/site/GiltTrim";
 import { Placeholder } from "@/components/site/Placeholder";
@@ -14,14 +15,12 @@ export function RecruitmentCall() {
       className="relative isolate overflow-hidden bg-midnight shadow-cabinet"
     >
       <img
-        src={wood.url}
+        src={wood}
         alt=""
-        loading="lazy"
         width={1536}
         height={1024}
-        className="absolute inset-0 -z-10 size-full object-cover brightness-[0.6]"
+        className="absolute inset-0 -z-10 size-full object-cover"
       />
-      <div className="lamp-light absolute inset-0 -z-10" aria-hidden="true" />
       <GiltTrim />
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
         <p className="text-center font-caption text-sm uppercase tracking-[0.25em] text-cream/85">
@@ -35,7 +34,6 @@ export function RecruitmentCall() {
             <img
               src={letter.url}
               alt=""
-              loading="lazy"
               width={800}
               height={1000}
               className="absolute inset-0 -z-10 size-full object-cover"
