@@ -20,7 +20,6 @@ export function WaxSeal({ link }: { link: (typeof socialLinks)[number] }) {
       <img
         src={seal.url}
         alt=""
-        loading="lazy"
         width={280}
         height={287}
         className="size-full object-contain"
