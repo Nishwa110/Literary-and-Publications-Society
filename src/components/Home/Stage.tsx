@@ -1,14 +1,17 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-import curtain from "@/assets/theatre-curtain.webp.asset.json";
-import stage from "@/assets/theatre-stage.webp.asset.json";
+import curtainUrl from "@/assets/theatre-curtain.webp";
+const curtain = { url: curtainUrl };
+import stageUrl from "@/assets/theatre-stage.webp";
+const stage = { url: stageUrl };
+import { INTRO_DONE_EVENT, introDone, skipIntro } from "@/components/site/IntroCurtain";
 import { home, society } from "@/content/site";
 
-// The curtains wait for the opening intro on a first visit, and part almost
-// at once when the intro has already been seen.
-const AFTER_INTRO_MS = 2300;
-const NO_INTRO_MS = 350;
+// The curtains stay closed until the intro has left the screen, so the
+// visitor sees them part.
+const AFTER_INTRO_MS = 400;
+const NO_INTRO_MS = 600;
 
 function Curtain({ side, open }: { side: "left" | "right"; open: boolean }) {
   const left = side === "left";
@@ -41,9 +44,17 @@ export function Stage() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const seen = document.documentElement.hasAttribute("data-intro-seen");
-    const timer = window.setTimeout(() => setOpen(true), seen ? NO_INTRO_MS : AFTER_INTRO_MS);
-    return () => window.clearTimeout(timer);
+    let timer = 0;
+    const openAfter = (ms: number) => {
+      timer = window.setTimeout(() => setOpen(true), ms);
+    };
+    const onDone = () => openAfter(AFTER_INTRO_MS);
+    if (introDone || skipIntro()) openAfter(NO_INTRO_MS);
+    else window.addEventListener(INTRO_DONE_EVENT, onDone);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(INTRO_DONE_EVENT, onDone);
+    };
   }, []);
 
   return (
