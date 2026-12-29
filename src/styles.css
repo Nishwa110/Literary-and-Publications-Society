@@ -197,3 +197,54 @@
 [data-intro-seen] .intro-curtain {
   display: none;
 }
+
+/* Events page: patterned paper and pinned photographs. */
+.events-paper {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='128'%3E%3Cg fill='none' stroke='%238a6a35' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M48 0C48 34 96 34 96 64C96 94 48 94 48 128C48 94 0 94 0 64C0 34 48 34 48 0Z'/%3E%3C/g%3E%3Cg fill='%236b1f2b' fill-opacity='.14'%3E%3Cpath d='M48 48c5 7 5 12 0 18c-5-6-5-11 0-18zM46 68c-6-7-12-6-13-1c5-2 9 0 11 5zM50 68c6-7 12-6 13-1c-5-2-9 0-11 5zM45 70h6v3h-6zM48 75l4 7h-8z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='128' r='3'/%3E%3Ccircle cx='96' cy='128' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(90deg, #8a6a3500, #8a6a3514 50%, #8a6a3500);
+  background-size:
+    96px 128px,
+    192px 100%;
+}
+.pinned-photo {
+  position: relative;
+  padding: 0.9rem 0.9rem 1.1rem;
+  background: radial-gradient(ellipse at center, #f6ecd2 55%, #d9c296);
+  border: 1px solid #b59a6a;
+  box-shadow: 0 14px 30px #0007;
+  color: #4a2f1b;
+  text-shadow: none;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.pinned-photo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 40px #0008;
+}
+.pinned-photo::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3a8, #c1262c 35%, #5e0d12);
+  box-shadow: 4px 8px 7px #0008;
+}
+/* Zawiya and Baad e Naubahar hang on a lamplit brick wall. */
+.brick-wall {
+  background-color: #7d3f30;
+  background-image:
+    radial-gradient(ellipse 60% 35% at 50% 18%, #ffd9962e, #0000),
+    radial-gradient(ellipse 60% 35% at 50% 70%, #ffd99624, #0000),
+    linear-gradient(90deg, #0009, #0000 22%, #0000 78%, #0009),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23n%29' opacity='.35'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='200'%3E%3Crect width='480' height='200' fill='%23a8947c'/%3E%3Crect x='2' y='2' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='122' y='2' width='116' height='46' rx='4' fill='%237d3f30'/%3E%3Crect x='242' y='2' width='116' height='46' rx='4' fill='%23834334'/%3E%3Crect x='362' y='2' width='116' height='46' rx='4' fill='%2396523d'/%3E%3Crect x='-58' y='52' width='116' height='46' rx='4' fill='%23834334'/%3E%3Crect x='62' y='52' width='116' height='46' rx='4' fill='%238a4a3a'/%3E%3Crect x='182' y='52' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='302' y='52' width='116' height='46' rx='4' fill='%237d3f30'/%3E%3Crect x='422' y='52' width='116' height='46' rx='4' fill='%23834334'/%3E%3Crect x='2' y='102' width='116' height='46' rx='4' fill='%2374392c'/%3E%3Crect x='122' y='102' width='116' height='46' rx='4' fill='%238a4a3a'/%3E%3Crect x='242' y='102' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='362' y='102' width='116' height='46' rx='4' fill='%237d3f30'/%3E%3Crect x='-58' y='152' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='62' y='152' width='116' height='46' rx='4' fill='%2396523d'/%3E%3Crect x='182' y='152' width='116' height='46' rx='4' fill='%2374392c'/%3E%3Crect x='302' y='152' width='116' height='46' rx='4' fill='%238a4a3a'/%3E%3Crect x='422' y='152' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3C/svg%3E");
+  color: #f7ecd2;
+  text-shadow: 0 2px 5px #000d;
+}
+.on-wall img {
+  filter: brightness(0) invert(0.86) sepia(1) saturate(1.7) hue-rotate(-8deg)
+    drop-shadow(0 0 1px #2a0f05) drop-shadow(0 2px 2px #2a0f05) drop-shadow(0 0 6px #2a0f05);
+}
