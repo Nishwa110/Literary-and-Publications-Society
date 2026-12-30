@@ -198,53 +198,84 @@
   display: none;
 }
 
-/* Events page: patterned paper and pinned photographs. */
-.events-paper {
+/* Domains gallery. */
+.hanging {
+  transform-origin: 50% 4%;
+}
+.picture-light {
+  background: radial-gradient(closest-side, rgb(246 220 140 / 28%), transparent);
+  opacity: 0.25;
+  transition: opacity 1.2s ease 0.4s;
+}
+.exhibit[data-lit="true"] .picture-light {
+  background: radial-gradient(closest-side, rgb(246 220 140 / 28%), transparent);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit[data-lit="true"] .hanging {
+    animation: settle 2.2s ease-out;
+  }
+}
+@keyframes settle {
+  0% { transform: rotate(5deg); }
+  25% { transform: rotate(-3deg); }
+  50% { transform: rotate(1.6deg); }
+  75% { transform: rotate(-0.6deg); }
+  100% { transform: rotate(0); }
+}
+.gold-frame {
+  border: 18px solid;
+  border-image: linear-gradient(135deg, #7a5312, #f6dc8c 22%, #a87a25 40%, #fff0b5 58%, #8a611a 78%, #e6c36a) 1;
+  outline: 3px solid #5c3f0e;
+  box-shadow: inset 0 0 0 4px #5c3f0e, 0 30px 40px -12px rgb(0 0 0 / 75%);
+  padding: 7px;
+  background: #241806;
+}
+.gold-type {
+  font-family: "DM Serif Display", serif;
+  background: linear-gradient(180deg, #fff0b5, #d6a945 55%, #a87a25);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.script {
+  font-family: "Great Vibes", cursive;
+}
+.damask {
+  background-color: var(--maroon);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='128'%3E%3Cg fill='none' stroke='%238a6a35' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M48 0C48 34 96 34 96 64C96 94 48 94 48 128C48 94 0 94 0 64C0 34 48 34 48 0Z'/%3E%3C/g%3E%3Cg fill='%236b1f2b' fill-opacity='.14'%3E%3Cpath d='M48 48c5 7 5 12 0 18c-5-6-5-11 0-18zM46 68c-6-7-12-6-13-1c5-2 9 0 11 5zM50 68c6-7 12-6 13-1c-5-2-9 0-11 5zM45 70h6v3h-6zM48 75l4 7h-8z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='128' r='3'/%3E%3Ccircle cx='96' cy='128' r='3'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(90deg, #8a6a3500, #8a6a3514 50%, #8a6a3500);
-  background-size:
-    96px 128px,
-    192px 100%;
+    radial-gradient(circle, rgb(246 220 140 / 22%) 3px, transparent 4px),
+    repeating-linear-gradient(45deg, transparent 0 31px, rgb(246 220 140 / 14%) 31px 32px),
+    repeating-linear-gradient(-45deg, transparent 0 31px, rgb(246 220 140 / 14%) 31px 32px);
+  background-size: 45px 45px, auto, auto;
 }
-.pinned-photo {
-  position: relative;
-  padding: 0.9rem 0.9rem 1.1rem;
-  background: radial-gradient(ellipse at center, #f6ecd2 55%, #d9c296);
-  border: 1px solid #b59a6a;
-  box-shadow: 0 14px 30px #0007;
-  color: #4a2f1b;
-  text-shadow: none;
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
+.picture-rail {
+  border-top: 10px double var(--gilt);
 }
-.pinned-photo:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 40px #0008;
-}
-.pinned-photo::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: calc(50% - 12px);
-  width: 24px;
-  height: 24px;
+.cd {
+  display: inline-block;
+  flex: none;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffb3a8, #c1262c 35%, #5e0d12);
-  box-shadow: 4px 8px 7px #0008;
+  background: radial-gradient(circle, #1a1206 0 9%, #e8e5df 10% 24%, transparent 25%),
+    conic-gradient(#d9d9e3, #9fc4d8, #f3e6b0, #d8a9c4, #d9d9e3, #9fc4d8, #f3e6b0, #d9d9e3);
 }
-/* Zawiya and Baad e Naubahar hang on a lamplit brick wall. */
-.brick-wall {
-  background-color: #7d3f30;
-  background-image:
-    radial-gradient(ellipse 60% 35% at 50% 18%, #ffd9962e, #0000),
-    radial-gradient(ellipse 60% 35% at 50% 70%, #ffd99624, #0000),
-    linear-gradient(90deg, #0009, #0000 22%, #0000 78%, #0009),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23n%29' opacity='.35'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='200'%3E%3Crect width='480' height='200' fill='%23a8947c'/%3E%3Crect x='2' y='2' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='122' y='2' width='116' height='46' rx='4' fill='%237d3f30'/%3E%3Crect x='242' y='2' width='116' height='46' rx='4' fill='%23834334'/%3E%3Crect x='362' y='2' width='116' height='46' rx='4' fill='%2396523d'/%3E%3Crect x='-58' y='52' width='116' height='46' rx='4' fill='%23834334'/%3E%3Crect x='62' y='52' width='116' height='46' rx='4' fill='%238a4a3a'/%3E%3Crect x='182' y='52' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='302' y='52' width='116' height='46' rx='4' fill='%237d3f30'/%3E%3Crect x='422' y='52' width='116' height='46' rx='4' fill='%23834334'/%3E%3Crect x='2' y='102' width='116' height='46' rx='4' fill='%2374392c'/%3E%3Crect x='122' y='102' width='116' height='46' rx='4' fill='%238a4a3a'/%3E%3Crect x='242' y='102' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='362' y='102' width='116' height='46' rx='4' fill='%237d3f30'/%3E%3Crect x='-58' y='152' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3Crect x='62' y='152' width='116' height='46' rx='4' fill='%2396523d'/%3E%3Crect x='182' y='152' width='116' height='46' rx='4' fill='%2374392c'/%3E%3Crect x='302' y='152' width='116' height='46' rx='4' fill='%238a4a3a'/%3E%3Crect x='422' y='152' width='116' height='46' rx='4' fill='%238e4a37'/%3E%3C/svg%3E");
-  color: #f7ecd2;
-  text-shadow: 0 2px 5px #000d;
+@media (prefers-reduced-motion: no-preference) {
+  .cd-spin {
+    animation: spin 3s linear infinite;
+  }
 }
-.on-wall img {
-  filter: brightness(0) invert(0.86) sepia(1) saturate(1.7) hue-rotate(-8deg)
-    drop-shadow(0 0 1px #2a0f05) drop-shadow(0 2px 2px #2a0f05) drop-shadow(0 0 6px #2a0f05);
+.gold-pill {
+  border-radius: 999px;
+  padding: 0.3rem 1.2rem;
+  color: #1a1206;
+  background: linear-gradient(180deg, #f6dc8c, #b8862f);
+}
+.hero-frame {
+  animation: hang 1.2s ease-out both;
+}
+@keyframes hang {
+  from { opacity: 0; translate: 0 -40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame { animation: none; }
 }

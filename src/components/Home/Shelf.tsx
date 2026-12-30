@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 
-import woodUrl from "@/assets/spine-brown.webp";
-const wood = { url: woodUrl };
-import { BookSpine, SpineLeather, type SpineColour } from "@/components/home/BookSpine";
+import wood from "@/assets/cabinet-inside-blue.webp";
+import { BookSpine, SpineLeather, type SpineColour } from "@/components/Home/BookSpine";
 import { GiltTrim } from "@/components/site/GiltTrim";
 import { navItems } from "@/content/site";
 
@@ -59,8 +58,9 @@ export function Shelf() {
       </h2>
       <div className="relative isolate mt-10 overflow-hidden bg-midnight shadow-cabinet">
         <img
-          src={wood.url}
+          src={wood}
           alt=""
+          loading="lazy"
           width={1536}
           height={1024}
           className="absolute inset-0 -z-10 size-full object-cover brightness-[0.6]"

@@ -1,21 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 
-import spineBrownUrl from "@/assets/spine-brown.webp";
-const spineBrown = { url: spineBrownUrl };
-import spineGreenUrl from "@/assets/spine-green.webp";
-const spineGreen = { url: spineGreenUrl };
-import spineOxbloodUrl from "@/assets/spine-oxblood.webp";
-const spineOxblood = { url: spineOxbloodUrl };
+import spineBrown from "@/assets/spine-brown.webp";
+import spineGreen from "@/assets/spine-green.webp";
+import spineOxblood from "@/assets/spine-oxblood.webp";
 import type { navItems } from "@/content/site";
 
 type NavItem = (typeof navItems)[number];
 export type SpineColour = NavItem["spine"];
 
 const spines: Record<SpineColour, string> = {
-  oxblood: spineOxblood.url,
-  green: spineGreen.url,
-  brown: spineBrown.url,
+  oxblood: spineOxblood,
+  green: spineGreen,
+  brown: spineBrown,
 };
 
 // The leather of a book standing upright. The spine artwork is a 1200x400

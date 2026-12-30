@@ -14,11 +14,10 @@ import { useEffect, type ReactNode } from "react";
 import paperUrl from "../assets/paper-texture.webp";
 const paper = { url: paperUrl };
 import { IntroCurtain, introSeenScript } from "../components/site/IntroCurtain";
+import { GhazalPlayer } from "../components/site/GhazalPlayer";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
 
-import logoLeft from "../assets/logo-left.png";
-import logoRight from "../assets/logo-right.png";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -90,22 +89,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "LPS — Literary and Publication Society, NED University" },
-      {
-        name: "description",
-        content: "LPS is the Literary and Publication Society of NED University, Karachi.",
-      },
+      { name: "description", content: "LPS is the Literary and Publication Society of NED University, Karachi." },
       { name: "author", content: "LPS" },
       { property: "og:title", content: "LPS — Literary and Publication Society, NED University" },
-      {
-        property: "og:description",
-        content: "LPS is the Literary and Publication Society of NED University, Karachi.",
-      },
+      { property: "og:description", content: "LPS is the Literary and Publication Society of NED University, Karachi." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preload", as: "image", href: logoLeft },
-      { rel: "preload", as: "image", href: logoRight },
       {
         rel: "stylesheet",
         href: appCss,
@@ -115,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap",
       },
     ],
   }),
@@ -159,6 +150,7 @@ function RootComponent() {
             <Outlet />
           </div>
           <SiteFooter />
+          <GhazalPlayer />
         </div>
       </MotionConfig>
     </QueryClientProvider>

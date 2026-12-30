@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/home/Reveal";
+import { Reveal } from "@/components/Home/Reveal";
 import { Placeholder } from "@/components/site/Placeholder";
 import { home } from "@/content/site";
 

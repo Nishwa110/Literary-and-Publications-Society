@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Letters } from "@/components/home/Letters";
-import { OurStory } from "@/components/home/OurStory";
-import { RecruitmentCall } from "@/components/home/RecruitmentCall";
-import { Shelf } from "@/components/home/Shelf";
-import { Stage } from "@/components/home/Stage";
-import { WhatIsLps } from "@/components/home/WhatIsLps";
+import { Letters } from "@/components/Home/Letters";
+import { OurStory } from "@/components/Home/OurStory";
+import { RecruitmentCall } from "@/components/Home/RecruitmentCall";
+import { Shelf } from "@/components/Home/Shelf";
+import { Stage } from "@/components/Home/Stage";
+import { WhatIsLps } from "@/components/Home/WhatIsLps";
 import { Flourish } from "@/components/site/Flourish";
 
 const title = "LPS — Literary and Publication Society, NED University";

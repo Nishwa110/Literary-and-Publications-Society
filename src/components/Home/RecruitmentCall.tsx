@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
 import wood from "@/assets/recruitment-wood-blue.webp";
-import letterUrl from "@/assets/letter-paper.webp";
-const letter = { url: letterUrl };
-import { Reveal } from "@/components/home/Reveal";
+import letter from "@/assets/letter-paper.webp";
+import { Reveal } from "@/components/Home/Reveal";
 import { GiltTrim } from "@/components/site/GiltTrim";
 import { Placeholder } from "@/components/site/Placeholder";
 import { home } from "@/content/site";
@@ -17,10 +16,12 @@ export function RecruitmentCall() {
       <img
         src={wood}
         alt=""
+        loading="lazy"
         width={1536}
         height={1024}
-        className="absolute inset-0 -z-10 size-full object-cover"
+        className="absolute inset-0 -z-10 size-full object-cover brightness-[0.6]"
       />
+      <div className="lamp-light absolute inset-0 -z-10" aria-hidden="true" />
       <GiltTrim />
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
         <p className="text-center font-caption text-sm uppercase tracking-[0.25em] text-cream/85">
@@ -32,8 +33,9 @@ export function RecruitmentCall() {
         <Reveal className="mt-12">
           <div className="relative isolate overflow-hidden shadow-paper">
             <img
-              src={letter.url}
+              src={letter}
               alt=""
+              loading="lazy"
               width={800}
               height={1000}
               className="absolute inset-0 -z-10 size-full object-cover"

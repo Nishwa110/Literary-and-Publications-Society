@@ -1,10 +1,9 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
-import crestUrl from "@/assets/cabinet-crest-wreath.webp";
-const crest = { url: crestUrl };
-import doors from "@/assets/cabinet-door-blue.webp";
-import inside from "@/assets/cabinet-inside-blue.webp";
+import crest from "@/assets/cabinet-crest-wreath.webp";
+import pull from "@/assets/cabinet-door-pull.webp";
+import wood from "@/assets/cabinet-door-blue.webp";
 import { GiltTrim } from "@/components/site/GiltTrim";
 
 const CREST_HEIGHT = 586;
@@ -29,13 +28,23 @@ function Door({ side, open, onOpen }: { side: "left" | "right"; open: boolean; o
         opacity: { duration: 0.45, delay: open ? 0.85 : 0 },
       }}
     >
-      {/* One picture across both doors: each door shows its own half. */}
       <img
-        src={doors}
+        src={wood}
         alt=""
-        width={1656}
-        height={624}
-        className={`absolute inset-y-0 h-full w-[200%] max-w-none object-cover ${left ? "left-0" : "right-0"}`}
+        loading="lazy"
+        width={1536}
+        height={1024}
+        className={`absolute inset-0 size-full object-cover ${left ? "" : "-scale-x-100"}`}
+      />
+      <img
+        src={pull}
+        alt=""
+        loading="lazy"
+        width={200}
+        height={392}
+        className={`absolute top-52 h-24 w-auto -translate-y-1/2 drop-shadow-lg sm:h-32 ${
+          left ? "right-3 sm:right-6" : "left-3 sm:left-6"
+        }`}
       />
     </motion.div>
   );
@@ -57,8 +66,9 @@ export function Cabinet({
   return (
     <div>
       <img
-        src={crest.url}
+        src={crest}
         alt=""
+        loading="lazy"
         width={1200}
         height={CREST_HEIGHT}
         className="relative z-10 mx-auto -mb-px block h-auto w-[min(80%,30rem)]"
@@ -67,14 +77,17 @@ export function Cabinet({
         <GiltTrim />
         <motion.div
           className="relative overflow-hidden"
-          style={{ height: CLOSED_HEIGHT }}
+          initial={false}
+          animate={{ height: open ? "auto" : CLOSED_HEIGHT }}
+          transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
         >
-          <div id={id} inert={!open} className="relative isolate h-full">
+          <div id={id} inert={!open} className="relative isolate">
             <img
-              src={inside}
+              src={wood}
               alt=""
-              width={1338}
-              height={624}
+              loading="lazy"
+              width={1536}
+              height={1024}
               className="absolute inset-0 -z-10 size-full object-cover brightness-[0.6]"
             />
             <div className="lamp-light absolute inset-0 -z-10" aria-hidden="true" />
